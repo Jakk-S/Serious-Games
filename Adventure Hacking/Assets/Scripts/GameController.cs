@@ -8,6 +8,8 @@ public class GameController : MonoBehaviour
     [SerializeField] private GameObject hackPanel;
     [SerializeField] private TMP_Text tempText;
 
+    [SerializeField] private GameObject door;
+
     public bool Hacking { get; private set; } = false;
 
     public void StartHack(bool newCode)
