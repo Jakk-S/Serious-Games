@@ -81,6 +81,7 @@ public class TutorialManager : MonoBehaviour
     private void NewCodeTuto()
     {
         tutoText.text = "This New Code Object has given you more Code to use in the Interface to fix Glitches";
+        interPanel.transform.Find("Code Text").gameObject.GetComponent<TMP_Text>().text = "Removed after Collecting Code";
         interPanel.transform.Find("Glitch Text").gameObject.GetComponent<TMP_Text>().text = "Reactivated for tutorial purposes";
         glitchPortal.enabled = true;
         tuto = Tutorials.Glitch;

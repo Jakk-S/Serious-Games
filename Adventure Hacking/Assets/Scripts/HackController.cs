@@ -10,6 +10,13 @@ public class HackController : MonoBehaviour
     [SerializeField] private TMP_Text addCodeText;
     [SerializeField] private GameObject codePrefab;
     [SerializeField] private GameObject playerCode;
+
+    [SerializeField] private string rightCode;
+
+    [SerializeField] private GateController gateDoor;
+    [SerializeField] private GateController brokeDoor;
+    [SerializeField] private GameObject goodGlitch;
+    [SerializeField] private GameObject badGlitch;
     
     private TMP_Text buttonCode;
     private Button ogButton;
@@ -46,7 +53,7 @@ public class HackController : MonoBehaviour
     {
         if (ogButton == null) return;
 
-        if (buttonCode.text == "if (true)" || buttonCode.text == "num = 2") winTemp = true;
+        if (buttonCode.text == rightCode) winTemp = true;
 
         codeFill = true;
         clickedButton.interactable = false;
@@ -57,15 +64,76 @@ public class HackController : MonoBehaviour
 
     public void RunCode()
     {
-        if (!codeFill) return;
+        if (Camera.main.GetComponent<GameController>().LvlBad)
+        {
+            int currScene0 = SceneManager.GetActiveScene().buildIndex;
+            LoadAsyncScene(currScene0 + 1);
+            return;
+        }
+        
+        if (!codeFill)
+        {
+            winText.text = "The code is still broken!";
+            StartCoroutine(BrokenStill());
+            return;
+        }
+
+        AudioManager.instance.ButtonPress();
 
         int currScene = SceneManager.GetActiveScene().buildIndex;
         if (winTemp)
         {
-            if (currScene <= 1) StartCoroutine(LoadAsyncScene(currScene + 1));
-            else winText.text = "You Win!";
+            AudioManager.instance.Win();
+            if (currScene <= 1) LoadAsyncScene(currScene + 1);
+            else
+            {
+                if (!gateDoor.Opening)
+                {
+                    if (currScene == 2)
+                    {
+                        gateDoor.OpenGate();
+                    }
+                    else
+                    {
+                        gateDoor.RotateGate();
+                    }
+                    winText.text = "Gate Opening!";
+                    goodGlitch.SetActive(true);
+                }
+                else
+                {
+                    if (currScene == 2)
+                        gateDoor.FixGate();
+                    else
+                        gateDoor.FixRotate();
+                    winText.text = "You Win!";
+                    LoadAsyncScene(currScene + 1);
+                }
+            }
         }
-        else winText.text = "You Lose!\nPress Space to Reload";
+        else
+        {
+            if (currScene >= 2)
+            {
+                if (gateDoor.Opening)
+                {
+                    if (currScene == 2)
+                        LoadAsyncScene(currScene + 1);
+                    else
+                        winText.text = "The Gate is stuck like this now!";
+                    return;
+                }
+                else
+                {
+                    gateDoor.BreakGate();
+                    brokeDoor.BecomeVis();
+                    Camera.main.GetComponent<GameController>().LvlBad = true;
+                    badGlitch.SetActive(true);
+                }
+            }
+            else winText.text = "You Lose!\nPress R to Reload";
+        }
+            
         //if (currScene <= 1) StartCoroutine(LoadAsyncScene(currScene));
         //else
         //{
@@ -85,6 +153,12 @@ public class HackController : MonoBehaviour
         StartCoroutine(AddingCode());
     }
 
+    IEnumerator BrokenStill()
+    {
+        yield return new WaitForSeconds(1);
+        winText.text = "";
+    }
+
     IEnumerator AddingCode()
     {
         yield return new WaitForSeconds(2.5f);
@@ -97,16 +171,10 @@ public class HackController : MonoBehaviour
         buttonComponent.onClick.AddListener(() => OnCodeClick(buttonComponent));
     }
 
-    IEnumerator LoadAsyncScene(int sceneIndex)
+    void LoadAsyncScene(int sceneIndex)
     {
-        AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(sceneIndex);
-
-        asyncLoad.allowSceneActivation = false;
-
+        if (sceneIndex == 4) return;
         winText.text = "WARPING!";
-
-        yield return new WaitForSeconds(2.5f);
-
-        asyncLoad.allowSceneActivation = true;
+        Camera.main.GetComponent<GameController>().LoadNewLevel(sceneIndex);
     }
 }

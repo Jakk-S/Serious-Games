@@ -42,7 +42,8 @@ public class InteractionBox : MonoBehaviour
 
             if (interactionObject.CompareTag("Glitch"))
             {
-                gc.StartHack(newCode);
+                gc.StartHack(newCode, interactionObject.GetComponent<GlitchController>().glitchNum);
+                newCode = false;
                 if (inTuto)
                 {
                     Camera.main.GetComponent<TutorialManager>().NewTuto();
@@ -57,6 +58,7 @@ public class InteractionBox : MonoBehaviour
                 {
                     Camera.main.GetComponent<TutorialManager>().NewTuto();
                 }
+                interactionObject.SetActive(false);
             }
         }
     }
