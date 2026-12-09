@@ -7,10 +7,10 @@ public class GateController : MonoBehaviour
 
     private bool rotating = false;
 
-    private void Update()
+    private void FixedUpdate()
     {
         if (rotating && Opening)
-            transform.Rotate(0, 0, 1);
+            transform.Rotate(0, 0, 5);
     }
 
     public void OpenGate()

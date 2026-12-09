@@ -67,6 +67,7 @@ public class HackController : MonoBehaviour
         if (Camera.main.GetComponent<GameController>().LvlBad)
         {
             int currScene0 = SceneManager.GetActiveScene().buildIndex;
+            if (currScene0 == 3) return;
             LoadAsyncScene(currScene0 + 1);
             return;
         }
@@ -106,7 +107,7 @@ public class HackController : MonoBehaviour
                         gateDoor.FixGate();
                     else
                         gateDoor.FixRotate();
-                    winText.text = "You Win!";
+                    winText.text = "You Win!\nNo Next Level!";
                     LoadAsyncScene(currScene + 1);
                 }
             }
