@@ -19,6 +19,7 @@ MonoBehaviour:
     - e6303d78c2a6ac24eada66ff54b22a5a
     - df1545b6668baa347bdf732eb476abf9
     - a7914e6f8f0b6d54b9a55491b973e911
+    - b5e1b807e8e257b48989210ddbbcb94f
     values:
     - goDatas_byGlobalId:
         keys:
@@ -135,9 +136,33 @@ MonoBehaviour:
           iconNameOrGuid: 
           isIconRecursive: 0
           isColorRecursive: 0
+    - goDatas_byGlobalId:
+        keys:
+        - globalObjectIdString: GlobalObjectId_V1-2-b5e1b807e8e257b48989210ddbbcb94f-1653745235-0
+        - globalObjectIdString: GlobalObjectId_V1-2-b5e1b807e8e257b48989210ddbbcb94f-350028155-0
+        - globalObjectIdString: GlobalObjectId_V1-2-b5e1b807e8e257b48989210ddbbcb94f-1315316914-0
+        - globalObjectIdString: GlobalObjectId_V1-2-b5e1b807e8e257b48989210ddbbcb94f-3428564018200316034-4935984693287656344
+        values:
+        - colorIndex: 2
+          iconNameOrGuid: 
+          isIconRecursive: 0
+          isColorRecursive: 0
+        - colorIndex: 5
+          iconNameOrGuid: 
+          isIconRecursive: 0
+          isColorRecursive: 0
+        - colorIndex: 3
+          iconNameOrGuid: 
+          isIconRecursive: 0
+          isColorRecursive: 0
+        - colorIndex: 5
+          iconNameOrGuid: 
+          isIconRecursive: 0
+          isColorRecursive: 0
   bookmarks: []
   bookmarkedScenePaths:
   - Assets/Scenes/Gameplay/TutorialScene0.unity
   - Assets/Scenes/Gameplay/TutorialScene1.unity
   - Assets/Scenes/Gameplay/Scene0.unity
   - Assets/Scenes/Gameplay/Scene1.unity
+  - Assets/Scenes/Gameplay/Scene2.unity

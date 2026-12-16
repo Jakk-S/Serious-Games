@@ -88,27 +88,34 @@ public class HackController : MonoBehaviour
             if (currScene <= 1) LoadAsyncScene(currScene + 1);
             else
             {
-                if (!gateDoor.Opening)
+                if (currScene == 2 || currScene == 3)
                 {
-                    if (currScene == 2)
+                    if (!gateDoor.Opening)
                     {
-                        gateDoor.OpenGate();
+                        if (currScene == 2)
+                        {
+                            gateDoor.OpenGate();
+                        }
+                        else
+                        {
+                            gateDoor.RotateGate();
+                        }
+                        winText.text = "Gate Opening!";
+                        goodGlitch.SetActive(true);
                     }
                     else
                     {
-                        gateDoor.RotateGate();
+                        if (currScene == 2)
+                            gateDoor.FixGate();
+                        else if (currScene == 3)
+                            gateDoor.FixRotate();
+                        winText.text = "You Win!\nNo Next Level!";
+                        LoadAsyncScene(currScene + 1);
                     }
-                    winText.text = "Gate Opening!";
-                    goodGlitch.SetActive(true);
                 }
                 else
                 {
-                    if (currScene == 2)
-                        gateDoor.FixGate();
-                    else
-                        gateDoor.FixRotate();
-                    winText.text = "You Win!\nNo Next Level!";
-                    LoadAsyncScene(currScene + 1);
+                    winText.text = "You Win!\nWinning not fully implemented!";
                 }
             }
         }
@@ -121,11 +128,19 @@ public class HackController : MonoBehaviour
                     if (currScene == 2)
                         LoadAsyncScene(currScene + 1);
                     else
+                    {
                         winText.text = "The Gate is stuck like this now!";
+                        LoadAsyncScene(currScene + 1);
+                    }
                     return;
                 }
                 else
                 {
+                    if (currScene == 4)
+                    {
+                        winText.text = "You Lose!\nImplementation not done!\nPress R to Reload";
+                        return;
+                    }
                     gateDoor.BreakGate();
                     brokeDoor.BecomeVis();
                     Camera.main.GetComponent<GameController>().LvlBad = true;
@@ -174,7 +189,7 @@ public class HackController : MonoBehaviour
 
     void LoadAsyncScene(int sceneIndex)
     {
-        if (sceneIndex == 4) return;
+        if (sceneIndex == SceneManager.sceneCount) return;
         winText.text = "WARPING!";
         Camera.main.GetComponent<GameController>().LoadNewLevel(sceneIndex);
     }
