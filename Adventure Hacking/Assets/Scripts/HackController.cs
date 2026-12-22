@@ -84,6 +84,7 @@ public class HackController : MonoBehaviour
         int currScene = SceneManager.GetActiveScene().buildIndex;
         if (winTemp)
         {
+            Debug.Log("WINNING!");
             AudioManager.instance.Win();
             if (currScene <= 1) LoadAsyncScene(currScene + 1);
             else
@@ -189,7 +190,7 @@ public class HackController : MonoBehaviour
 
     void LoadAsyncScene(int sceneIndex)
     {
-        if (sceneIndex == SceneManager.sceneCount) return;
+        if (sceneIndex == 5) return;
         winText.text = "WARPING!";
         Camera.main.GetComponent<GameController>().LoadNewLevel(sceneIndex);
     }

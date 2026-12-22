@@ -19,6 +19,8 @@ public class AudioManager : MonoBehaviour
         bgmSource = gameObject.GetComponent<AudioSource>();
         sfxSource = gameObject.AddComponent<AudioSource>();
 
+        sfxSource.volume = .5f;
+
         Initialize();
     }
 
